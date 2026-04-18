@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Handshake, Truck, Megaphone, HeartHandshake, ShieldAlert, ArrowUpRight } from 'lucide-react';
+import Image from 'next/image';
 import Section from '../components/Section';
 import { howWeWorkHero, operationalPillars, ctaSection } from '../data/how-we-work';
 
@@ -32,9 +33,10 @@ export default function HowWeWork() {
       {/* Hero Section */}
       <Section variant="hero">
         <div className="absolute inset-0 z-0 opacity-20">
-          <img
+          <Image
             src={howWeWorkHero.backgroundImage}
             alt="Strategic Planning"
+            fill
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-linear-to-t from-black to-transparent" />
@@ -88,9 +90,10 @@ export default function HowWeWork() {
       <Section>
         <div className="bg-[#2E6B4F] rounded-[2.5rem] p-12 md:p-20 text-center relative overflow-hidden">
           <div className="absolute inset-0 z-0 opacity-10">
-            <img
+            <Image
               src={ctaSection.backgroundImage}
               alt="Background"
+              fill
               className="w-full h-full object-cover"
             />
           </div>

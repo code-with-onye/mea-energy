@@ -1,6 +1,7 @@
 'use client';
 
 import { MapPin, Mail, Phone, Send } from 'lucide-react';
+import Image from 'next/image';
 import Section from '../components/Section';
 import { contactHero, contactInfoCards, subjectOptions } from '../data/contact-us';
 
@@ -16,9 +17,10 @@ export default function ContactUs() {
       {/* Hero Section */}
       <Section variant="hero">
         <div className="absolute inset-0 z-0 opacity-20">
-          <img
+          <Image
             src={contactHero.backgroundImage}
             alt="Office Contact"
+            fill
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-linear-to-t from-black to-transparent" />

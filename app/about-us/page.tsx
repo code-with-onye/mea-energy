@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ShieldCheck, TrendingUp, Award, Building2, Leaf, Lightbulb, ArrowUpRight } from 'lucide-react';
+import Image from 'next/image';
 import Section from '../components/Section';
 import { aboutHero, coreStrengths, quoteSection } from '../data/about-us';
 
@@ -33,9 +34,10 @@ export default function AboutUs() {
       {/* Hero Section */}
       <Section variant="hero">
         <div className="absolute inset-0 z-0 opacity-20">
-          <img
+          <Image
             src={aboutHero.backgroundImage}
             alt="Corporate Team"
+            fill
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-linear-to-t from-black to-transparent" />
@@ -101,10 +103,11 @@ export default function AboutUs() {
               <ArrowUpRight className="w-4 h-4" />
             </button>
           </div>
-          <div className="lg:w-1/2 min-h-[400px]">
-            <img
+          <div className="lg:w-1/2 min-h-[400px] relative w-full">
+            <Image
               src={quoteSection.image}
               alt="Team Collaboration"
+              fill
               className="w-full h-full object-cover"
             />
           </div>

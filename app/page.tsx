@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import Section from './components/Section';
 import {
@@ -52,19 +53,13 @@ export default function Home() {
       {/* Hero Section */}
       <Section variant="full-width" className="relative h-screen min-h-[600px] flex items-center">
         <div className="absolute inset-0 z-0">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
-            className="w-full h-full object-cover"
-          >
-            <source 
-              src="https://res.cloudinary.com/dz7c3ar3k/video/upload/f_auto,q_auto/v1776115086/18692266-hd_1920_1080_24fps_vkgkd4.mp4" 
-              type="video/mp4" 
-            />
-          </video>
+          <Image
+            src="https://res.cloudinary.com/dz7c3ar3k/image/upload/v1776538429/pexels-mmg-cancelli-11139595_w6szbu.jpg"
+            alt="Hero Background"
+            fill
+            className="object-cover"
+            priority
+          />
           <div className="absolute inset-0 bg-linear-to-r from-black/90 via-black/60 to-transparent" />
         </div>
 
@@ -119,9 +114,11 @@ export default function Home() {
                 </p>
               </div>
               <div className="-mx-8 -mb-8 mt-auto">
-                <img
+                <Image
                   src={card.image}
                   alt={card.title}
+                  width={800}
+                  height={600}
                   className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
@@ -136,13 +133,13 @@ export default function Home() {
           {/* Arched Images */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 h-[320px] sm:h-[400px] md:h-[500px]">
             <div className="rounded-t-full rounded-b-2xl overflow-hidden mt-6 sm:mt-12">
-              <img src={philosophyImages[0].src} alt={philosophyImages[0].alt} className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" />
+              <Image src={philosophyImages[0].src} alt={philosophyImages[0].alt} width={800} height={1000} className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" />
             </div>
             <div className="rounded-t-full rounded-b-2xl overflow-hidden mb-6 sm:mb-12">
-              <img src={philosophyImages[1].src} alt={philosophyImages[1].alt} className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" />
+              <Image src={philosophyImages[1].src} alt={philosophyImages[1].alt} width={800} height={1000} className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" />
             </div>
             <div className="rounded-t-full rounded-b-2xl overflow-hidden mt-12 sm:mt-24 hidden sm:block">
-              <img src={philosophyImages[2].src} alt={philosophyImages[2].alt} className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" />
+              <Image src={philosophyImages[2].src} alt={philosophyImages[2].alt} width={800} height={1000} className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" />
             </div>
           </div>
 
@@ -183,9 +180,11 @@ export default function Home() {
             </div>
           </div>
           <div className="flex-1 rounded-3xl overflow-hidden min-h-[300px] lg:min-h-[500px]">
-            <img
+            <Image
               src={growthVision.image}
               alt="Strategy"
+              width={1200}
+              height={800}
               className="w-full h-full object-cover"
             />
           </div>
@@ -245,9 +244,11 @@ export default function Home() {
           {homeNewsItems.map((item, index) => (
             <div key={index} className="group cursor-pointer">
               <div className="rounded-3xl overflow-hidden mb-6 aspect-4/3">
-                <img
+                <Image
                   src={item.image}
                   alt={item.title}
+                  width={800}
+                  height={600}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
@@ -273,9 +274,10 @@ export default function Home() {
       <Section variant="full-width" className="relative bg-[#3A7D5C] overflow-hidden py-16 lg:py-24">
         {/* Architectural Wireframe Background */}
         <div className="absolute inset-0 z-0 opacity-15 mix-blend-overlay">
-          <img
+          <Image
             src={milestoneData.backgroundImage}
             alt="Architectural Structure"
+            fill
             className="w-full h-full object-cover"
           />
         </div>

@@ -87,6 +87,10 @@ export const metadata: Metadata = {
   },
 };
 
+import { Inter } from "next/font/google";
+
+const inter = Inter({ subsets: ["latin"] });
+
 // JSON-LD Organization Schema
 const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -145,7 +149,9 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-white text-zinc-900" style={{ fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' }}>
+      <body
+        className={`min-h-full flex flex-col bg-white text-zinc-900 ${inter.className}`}
+      >
         <AppShell>
           <Header />
           <main className="grow">{children}</main>

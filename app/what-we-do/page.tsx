@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { ArrowUpRight, ArrowRight, Zap, Droplet, Database, Globe2, X } from 'lucide-react';
 import Section from '../components/Section';
 import { whatWeDoHero, services, expansionSection } from '../data/what-we-do';
@@ -20,9 +21,10 @@ export default function WhatWeDo() {
       {/* Hero Section */}
       <Section variant="hero">
         <div className="absolute inset-0 z-0 opacity-20">
-          <img
+          <Image
             src={whatWeDoHero.backgroundImage}
             alt="Energy Infrastructure Background"
+            fill
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-linear-to-t from-black to-transparent" />
@@ -66,10 +68,11 @@ export default function WhatWeDo() {
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </button>
                 </div>
-                <div className="rounded-2xl overflow-hidden h-64">
-                  <img
+                <div className="rounded-2xl overflow-hidden h-64 relative w-full">
+                  <Image
                     src={service.image}
                     alt={service.title}
+                    fill
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                 </div>
@@ -96,10 +99,11 @@ export default function WhatWeDo() {
             </button>
           </div>
           <div className="flex-1 w-full">
-            <div className="rounded-3xl overflow-hidden aspect-square lg:aspect-auto lg:h-[500px]">
-              <img
+            <div className="rounded-3xl overflow-hidden aspect-square lg:aspect-auto lg:h-[500px] relative w-full">
+              <Image
                 src={expansionSection.image}
                 alt="Regional Expansion"
+                fill
                 className="w-full h-full object-cover"
               />
             </div>
@@ -125,10 +129,11 @@ export default function WhatWeDo() {
               </button>
 
               <div className="flex flex-col md:flex-row">
-                <div className="md:w-2/5 h-64 md:h-auto relative">
-                  <img
+                <div className="md:w-2/5 h-64 md:h-auto relative w-full">
+                  <Image
                     src={selectedService.image}
                     alt={selectedService.title}
+                    fill
                     className="absolute inset-0 w-full h-full object-cover"
                   />
                 </div>

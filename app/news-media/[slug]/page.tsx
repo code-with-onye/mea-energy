@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, Calendar, Clock, Share2 } from 'lucide-react';
 import Section from '../../components/Section';
@@ -144,10 +145,11 @@ export default async function NewsDetail({
 
       {/* Hero Image */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-16">
-        <div className="rounded-2xl sm:rounded-[2.5rem] overflow-hidden aspect-video sm:aspect-21/9">
-          <img
+        <div className="rounded-2xl sm:rounded-[2.5rem] overflow-hidden aspect-video sm:aspect-21/9 relative w-full">
+          <Image
             src={article.heroImage}
             alt={article.title}
+            fill
             className="w-full h-full object-cover"
           />
         </div>

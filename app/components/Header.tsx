@@ -1,9 +1,10 @@
 'use client';
+// Force rebuild: resolving stale lucide-react module factory error
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Search, Globe, ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import Logo from './Logo';
 import { navLinks } from '../data/navigation';
 

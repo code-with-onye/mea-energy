@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowUpRight, Calendar, ArrowRight } from 'lucide-react';
 import Section from '../components/Section';
 import { newsHero, featuredStory, newsItems } from '../data/news-media';
@@ -11,9 +12,10 @@ export default function NewsMedia() {
       {/* Hero Section */}
       <Section variant="hero">
         <div className="absolute inset-0 z-0 opacity-20">
-          <img
+          <Image
             src={newsHero.backgroundImage}
             alt="News and Media"
+            fill
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-linear-to-t from-black to-transparent" />
@@ -39,11 +41,12 @@ export default function NewsMedia() {
         </div>
 
         <Link href={`/news-media/${featuredStory.slug}`} className="bg-zinc-50 rounded-[2.5rem] overflow-hidden flex flex-col lg:flex-row group cursor-pointer hover:shadow-xl transition-all duration-500 border border-zinc-200 hover:border-[#2E6B4F]/30">
-          <div className="lg:w-1/2 overflow-hidden">
-            <img
+          <div className="lg:w-1/2 overflow-hidden relative w-full h-full min-h-[400px]">
+            <Image
               src={featuredStory.image}
               alt="Featured News"
-              className="w-full h-full object-cover min-h-[400px] group-hover:scale-105 transition-transform duration-700"
+              fill
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
             />
           </div>
           <div className="lg:w-1/2 p-10 md:p-16 flex flex-col justify-center bg-white group-hover:bg-zinc-50 transition-colors">
@@ -81,10 +84,11 @@ export default function NewsMedia() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {newsItems.map((item) => (
             <Link href={`/news-media/${item.slug}`} key={item.slug} className="group cursor-pointer flex flex-col h-full">
-              <div className="rounded-4xl overflow-hidden mb-6 aspect-4/3 border border-zinc-200 group-hover:border-[#2E6B4F]/30 transition-colors">
-                <img
+              <div className="rounded-4xl overflow-hidden mb-6 aspect-4/3 border border-zinc-200 group-hover:border-[#2E6B4F]/30 transition-colors relative w-full">
+                <Image
                   src={item.image}
                   alt={item.title}
+                  fill
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
